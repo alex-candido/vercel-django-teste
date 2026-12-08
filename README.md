@@ -6,9 +6,11 @@ Modelo de app stateless na Vercel: **Django 5.2 (API)** + **Vue 3 (Vite)** + **P
 |---|---|---|
 | `backend/` | API Django (`app/` = projeto, `teste/` = app com o model) | nativo: a Vercel acha o `manage.py` e roda o `WSGI_APPLICATION` como função |
 | `frontend/` | Vue 3 + Vite, sem SSR | nativo (framework `vite`) |
-| `vercel.json` | `/api/(.*)` vai para o Django; o resto, para o Vue | services (beta) |
+| `vercel.json` | `/api/(.*)` vai para o Django; o resto, para o Vue (com fallback para o `index.html`) | services (beta) |
 
 Rotas de exemplo: `GET /api/status`, `GET /api/hello?nome=...` e `POST /api/visitas` (grava no banco).
+
+**URL:** se o nome `<projeto>.vercel.app` já for de outra conta, a Vercel acrescenta um sufixo (este ficou em https://vercel-django-teste-nine.vercel.app). Confira com `vercel alias ls` antes de testar.
 
 ## Variáveis de ambiente (projeto na Vercel)
 
